@@ -107,7 +107,10 @@ jobs:
       - name: Store artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: logs
+          # Artifact names must be unique per run, so include the matrix values
+          name: logs-php${{ matrix.php }}-${{ matrix.stability }}
+          # Clean runs write no logs; that's expected, not worth a warning
+          if-no-files-found: ignore
           path: |
             ./codecov_report.txt
             vendor/orchestra/testbench-core/laravel/storage/logs
