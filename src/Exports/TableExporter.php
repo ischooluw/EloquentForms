@@ -3,6 +3,7 @@
 namespace Nickwest\EloquentForms\Exports;
 
 use Illuminate\Support\Collection;
+use Illuminate\Support\Enumerable;
 use Maatwebsite\Excel\Concerns\Exportable;
 use Maatwebsite\Excel\Concerns\FromCollection;
 use Maatwebsite\Excel\Concerns\RegistersEventListeners;
@@ -21,7 +22,7 @@ class TableExporter implements FromCollection, WithEvents
         $this->Table = $Table;
     }
 
-    public function collection()
+    public function collection(): Enumerable
     {
         // Get the collection from the table data
         $collection = $this->Table->Collection->map(function ($item) {
@@ -41,7 +42,7 @@ class TableExporter implements FromCollection, WithEvents
         return $collection;
     }
 
-    public static function afterSheet(AfterSheet $event)
+    public static function afterSheet(AfterSheet $event): void
     {
         $highestRow = $event->sheet->getHighestRow();
         $highestColumn = $event->sheet->getHighestColumn();
