@@ -1,14 +1,15 @@
 # Upgrade Guide
 
-## Upgrading to 13.0.2 from 13.0.1
+## Upgrading to 13.1.0 from 13.0.x
 
-13.0.2 moves EloquentForms from `maatwebsite/excel` 3.1 to 4.0. Excel 4.0 brings
+13.1.0 moves EloquentForms from `maatwebsite/excel` 3.1 to 4.0. Excel 4.0 brings
 `phpoffice/phpspreadsheet` 5, which supports PHP 8.5. Excel 3.1 depends on
 PhpSpreadsheet 1.x, which does not install on PHP 8.5.
 
-> **This patch release contains breaking changes.** A `^13.0` constraint picks
-> it up on your next `composer update`. Review the sections below before
-> updating, or pin `ischooluw/eloquent-forms` to `13.0.1` until you are ready.
+> **This release contains breaking changes.** The minor version bump signals
+> them, but a `^13.0` constraint still picks up 13.1.0 on your next
+> `composer update`. Review the sections below before updating. To stay on
+> 13.0.x until you are ready, require `ischooluw/eloquent-forms` as `~13.0.1`.
 
 ### Who is affected
 
@@ -32,8 +33,8 @@ to `^4.0`:
 "maatwebsite/excel": "^4.0"
 ```
 
-If you leave it at `^3.1`, Composer cannot install EloquentForms 13.0.2. It
-keeps 13.0.1 without an error, so you will not get this release or later ones.
+If you leave it at `^3.1`, Composer cannot install EloquentForms 13.1.0. It
+keeps 13.0.x without an error, so you will not get this release or later ones.
 
 ### Your own exports and imports
 
