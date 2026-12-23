@@ -14,6 +14,8 @@ EloquentForms can be easily themed to support various front-end css/js framework
 
 EloquentForms requires PHP 8.3^. This particular version supports Laravel 13.x To install on earlier versions of laravel Laravel use the X.Y.z release of EloquentForms where X.Y or X.0 (Laravel's versioning scheme changed) matches the versions of Laravel you're using.
 
+Upgrading from an earlier release? See [UPGRADE.md](UPGRADE.md) for breaking changes. 13.0.2 moves to `maatwebsite/excel` 4.0, which can require changes to your application's own exports and imports.
+
 To get the latest version you need only require the package via Composer.
 ```
 composer require ischooluw/eloquent-forms
